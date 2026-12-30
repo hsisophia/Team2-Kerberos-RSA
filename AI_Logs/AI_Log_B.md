@@ -4,7 +4,7 @@
 
 **工具**　ChatGPT／Codex、GitHub 連接工具、Git、Windows PowerShell、Python、pytest。
 
-**範圍**　從本次對話的開發請求到 Step 9 文件更新，共 10 則使用者提示。第 01～04 節記錄 AI 在 Linux 開發與初測的過程，第 05～07 節記錄 B 在 Windows 上的操作、實測與人工替換。
+**範圍**　本紀錄收錄本次對話的 14 則使用者提示。第 01～04 節記錄開發與 Linux 初測，第 05～07 節記錄 Windows 實測與文件替換，第 08～10 節記錄 Step 10～12 的提交、推送、遠端驗收及本次補記。
 
 ## 01　提示詞 01｜依契約實作 B 的程式與測試
 
@@ -130,7 +130,7 @@ python -m tests.test_b
 | 6　安裝套件 | 依共同 requirements.txt 提供安裝、匯入和相依性檢查 | B 確認 PyCryptodome 3.24.1、pytest 8.4.2、Streamlit 1.69.0。三者匯入成功，pip check 未發現相依錯誤 |
 | 7　個人測試 | 說明共用版本與 pytest 摘要判讀 | B 確認 shared.VERSION 為 1.0.0，首次完整測試為 `64 passed in 0.40s` |
 | 8　核對案例 | 提供成功單例與拒絕案例的測試指令，解釋篩選結果 | B 在 Windows 重新執行測試，儲存兩張 PowerShell 截圖，取代原始 ZIP 的兩張圖。檔名、目錄與九檔清單相符 |
-| 9　更新文件 | 對照原 ZIP、契約、測試程式及截圖，產生兩份更新文件 | B 提供三張截圖。文件替換與提交結果仍待在 Windows 確認 |
+| 9　更新文件 | 對照原 ZIP、契約、測試程式及截圖，產生兩份更新文件 | B 在 Windows 替換兩份文件，核對 evidence/B.md 為 8,479 bytes、AI_Logs/AI_Log_B.md 為 12,821 bytes。兩張 PNG 均保留，Git 仍只列出 B 的九個檔案 |
 
 ### 操作與檢查指令
 
@@ -174,4 +174,105 @@ git status --short --untracked-files=all
 
 ## 07　截至 Step 9 的範圍
 
-Windows 的兩張畫面皆有 `B-only fixtures: config, kerberos.aes_utils`，證明本輪使用測試替身。尚未在 Windows 驗證 A 的正式 AS 與 B 的串接，也未執行 D 的跨模組測試及 UI。未記錄 Git 提交、遠端推送、PR 或合併成功。後續如有使用 AI，應續記原始提示、輸入資料、操作、變更及實測結果。
+Windows 的兩張畫面皆有 `B-only fixtures: config, kerberos.aes_utils`，證明本輪使用測試替身。尚未在 Windows 驗證 A 的正式 AS 與 B 的串接，也未執行 D 的跨模組測試及 UI。此時九檔仍為未追蹤狀態。後續提交及推送結果見第 09 節。
+
+## 08　Step 10～12 的完整提示詞與輸入素材
+
+日期為 2026-12-30（台灣）。提示詞 11～13 各附一張 Windows PowerShell 截圖，依序為文件替換結果、本機提交結果與遠端推送結果。
+
+### 提示詞 11｜確認 Step 9，準備 Step 10
+
+```text
+我執行完 Step 9 了，這是 PowerShell 的畫面，幫我確認一下兩個檔案有沒有替換成功，沒問題的話就進入 Step 10，教我怎麼確認 Git 使用者名稱、Email 設定並執行 Git Add、Commit。
+```
+
+### 提示詞 12｜確認 Step 10，準備 Step 11
+
+```text
+我執行完 Step 10 了，這是 PowerShell 的畫面，幫我確認一下 Git Add 和 Commit 有沒有成功，沒問題的話就進入 Step 11，教我怎麼 Push 到自己的 GitHub 分支。
+```
+
+### 提示詞 13｜確認 Step 11，執行 Step 12
+
+```text
+我執行完 Step 11 了，這是 PowerShell 的畫面，幫我確認一下 Push 有沒有成功，沒問題的話就進入 Step 12，直接幫我檢查 GitHub 上的 B 分支、九個檔案及 Commit 紀錄，並整理可以直接傳給組員的交接訊息。
+```
+
+### 提示詞 14｜補記與單檔更新
+
+```text
+那先幫我把 Step 10～12 的 AI 使用紀錄補進 AI_Log_B.md，提供可以直接下載替換的檔案，並一步一步教我怎麼更新到 GitHub 的 B 分支。
+```
+
+## 09　提交、推送與遠端驗收
+
+### Step 10｜B 在 Windows 建立首次提交
+
+**AI 協助。** 核對替換後的文件大小、分支及九檔清單，說明如何確認 Git 作者名稱與 Email、逐檔暫存、檢查差異及建立提交。紀錄不收錄個人信箱或登入憑證。
+
+**人工操作。** B 在 `feature/kerberos-tgs` 暫存九檔，檢查差異後建立提交。下列指令整理自操作教學與 PowerShell 畫面，僅供追溯首次提交。
+
+```powershell
+git config user.name
+git config user.email
+git add kerberos/kerberos_client.py
+git add kerberos/kerberos_tgs.py
+git add kerberos/kerberos_server.py
+git add tests/test_b.py
+git add docs/B.md
+git add evidence/B.md
+git add evidence/B_01.png
+git add evidence/B_02.png
+git add AI_Logs/AI_Log_B.md
+git status
+git diff --cached --stat
+git diff --cached --check
+git commit -m "feat: implement Kerberos V4 steps 3-6, mutual authentication and B acceptance tests"
+git status
+git log -1 --oneline
+```
+
+**結果。** 空白格式檢查無輸出。B 於台灣時間 2026-12-30 10:47:56 建立 [提交 8d2bc81](https://github.com/hsisophia/Team2-Kerberos-RSA/commit/8d2bc81c44d84ea15375de248cd9485160d4e49f)。Git 顯示新增 9 個檔案、1,064 行，提交後工作樹乾淨。
+
+### Step 11｜B 首次推送至 GitHub
+
+**AI 協助。** 查核遠端當時尚無同名分支，說明首次推送、設定追蹤關係、登入與權限錯誤排查方式。
+
+**人工操作。** B 從 Windows PowerShell 執行推送並核對結果。
+
+```powershell
+git push -u origin feature/kerberos-tgs
+git status
+git branch -a
+git log -1 --oneline
+```
+
+**結果。** Git 回報 `[new branch]`，本機分支開始追蹤 `origin/feature/kerberos-tgs`。本機 HEAD 與遠端追蹤分支都指向 `8d2bc81`，工作樹乾淨。畫面未顯示推送錯誤。GitHub 提供建立 Pull Request 的連結，這一步僅完成分支推送。
+
+### Step 12｜AI 核對遠端內容並重跑 B 的個人測試
+
+**輸入與操作。** B 提供推送後的 PowerShell 畫面。AI 透過 GitHub 讀取 [B 分支](https://github.com/hsisophia/Team2-Kerberos-RSA/tree/feature/kerberos-tgs) 與 [首次提交相對於當時 main 的差異](https://github.com/hsisophia/Team2-Kerberos-RSA/compare/f82c320ed23cfd2135aeddf134684a06b94cc2d5...8d2bc81c44d84ea15375de248cd9485160d4e49f)，並將該提交的檔案下載到獨立目錄。下表記錄的是首次推送後的驗收結果。
+
+| 核對項目 | 實際結果 |
+|---|---|
+| 分支與版本 | B 的提交為 `8d2bc81`，相對當時的 main `f82c320` 領先 1 個提交、落後 0 個 |
+| 九個檔案 | 3 個業務模組、1 個測試檔、3 個 Markdown 文件及 2 張 PNG 全部新增，未修改或刪除既有檔案 |
+| 程式及文件 | 三個業務模組、測試檔、講稿與交付版本一致。測試證據與當時的 AI 紀錄符合 Step 9 版本。三份 Markdown 的本機相對連結均可解析 |
+| 截圖 | [成功案例](../evidence/B_01.png) 72,000 bytes、[拒絕案例](../evidence/B_02.png) 52,151 bytes。兩張均可開啟，內容與 B 在 Windows 擷取的畫面相符 |
+| 共同檔案 | `shared.py`、`contract.md` 與共同基準一致，未提交虛擬環境及暫存資料 |
+
+**重跑結果。** AI 在獨立的 Linux 環境用 Python 3.11.18 執行下列指令。這是下載該提交後的本機驗證，未透過 GitHub Actions 執行。
+
+```bash
+python -m pytest -p no:cacheprovider tests/test_b.py -q -s
+```
+
+- pytest 回報 `64 passed in 0.54s`。第 3～6 步均為 OK，`verify_server = True`。
+- 兩種票證在到期當秒回傳 `TICKET_EXPIRED`。時差 ±60 秒通過，±61 秒回傳 `CLOCK_SKEW`。變更本地 TS5 或使用無效 proof 時，驗證均回傳 False。
+- 輸出包含 `B-only fixtures: config, kerberos.aes_utils`。這次重跑與 Windows 的 64 項為同一組個人測試。正式 A + B 登入串接及 D 的整合與 UI 驗收仍待執行。
+
+**交接。** AI 整理給組員的交接訊息與 D 的呼叫順序，提醒 D 在追加第 6 筆事件前先核對 proof，失敗時依契約使用 `PROOF_INVALID`。本次未代為傳訊、開 PR 或合併 main。
+
+## 10　本次補記的變更範圍
+
+AI 以 `8d2bc81` 的 [原始 AI 使用紀錄](https://github.com/hsisophia/Team2-Kerberos-RSA/blob/8d2bc81c44d84ea15375de248cd9485160d4e49f/AI_Logs/AI_Log_B.md) 為底稿，保留前 10 則提示，補入提示詞 11～14、Step 9 文件替換結果與 Step 10～12 驗收紀錄。此次僅更新 `AI_Logs/AI_Log_B.md`，另提供 Windows 單檔提交與推送指引。上文的提交編號屬於首次九檔交付，本次補記的提交編號應以後續 Git 紀錄為準。
